@@ -1,0 +1,55 @@
+:root {
+  --neo-header: #1f2a44;
+  --neo-accent: #f2a33a;
+  --neo-paper: #fbfaf7;
+}
+body {
+  margin: 0;
+  background: var(--neo-paper);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-family: var(--mantine-font-family-monospace);
+}
+.keytable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.keytable th {
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid #c9ccd6;
+  padding: 4px 8px;
+  background: #eef0f5;
+  position: sticky;
+  top: 0;
+}
+.keytable td {
+  padding: 3px 8px;
+  border-bottom: 1px solid #ecedf1;
+}
+.keytable tr.selected td {
+  background: var(--neo-accent);
+  color: #1b1b1b;
+}
+.keytable tfoot td {
+  font-weight: 700;
+  border-top: 2px solid #1f2a44;
+}
+.hotkey {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--neo-accent);
+  font-weight: 700;
+}
+.gateway-item {
+  display: flex;
+  padding: 4px 12px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.gateway-item.selected {
+  background: var(--neo-accent);
+}

@@ -1,0 +1,30 @@
+# Run NeoERP with its database. Works on a cloud VM or an office server:
+#   docker compose up -d     then open http://<server>:3000
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: neoerp
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me}
+      POSTGRES_DB: neoerp
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U neoerp']
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://neoerp:${DB_PASSWORD:-change-me}@db:5432/neoerp
+    ports:
+      - '3000:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
